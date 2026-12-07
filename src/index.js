@@ -1,18 +1,25 @@
 import { createApp } from 'vue';
-import { createRouter, createWebHistory } from 'vue-router';
-import App from './App.vue';
+import { createMemoryHistory, createWebHashHistory, createWebHistory, createRouter } from 'vue-router';
+import Message from './pages/Message.vue';
+
 import ToDo from './pages/ToDo.vue';
 import Modals from './pages/Modals.vue';
 import Important from './pages/Important.vue';
 
-const router = createRouter({
+const routes = [
+  { path: '/', component: ToDo, name: 'ToDo'},
+  { path: '/modals', component: Modals, name: 'Modals'},
+  { path: '/important', component: Important, name: 'Important'},
+  { path: '/message', component: Message, name: 'Message' }
+];
+
+export const router = createRouter({
   history: createWebHistory(),
-  routes: [
-    { path: '/', name: 'ToDo', component: ToDo },
-    { path: '/important', name: 'Important', component: Important },
-    { path: '/modals', name: 'Modals', component: Modals },
-  ],
+  routes,
 });
 
-createApp(App).use(router).mount('#app');
+import App from './App.vue';
 
+const app = createApp(App);
+app.use(router);
+app.mount('#app');

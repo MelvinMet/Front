@@ -3,7 +3,11 @@ import { computed } from 'vue';
 import ItemList from '../components/ItemList.vue';
 import { items } from '../items.js';
 
-const importantItems = computed(() => items.value.filter(item => item.importance === 'high'));
+let importantItems = computed(() =>
+  [...items.value]
+    .filter(item => item.importance === 3)
+    .sort((a, b) => b.importance - a.importance)
+);
 </script>
 
 <template>
@@ -11,3 +15,5 @@ const importantItems = computed(() => items.value.filter(item => item.importance
     <ItemList :items="importantItems" title="Important Items" />
   </div>
 </template>
+
+<style></style>
